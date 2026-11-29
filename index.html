@@ -1,9 +1,692 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Tanu's Little World</title>
+  <link rel="icon" href="data:,">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4f7">
+  <meta name="description" content="A little garden of memories, made for Tanu.">
+  <title>For Tanu 🌷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Coming Soon ♡</h1>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="petal petal-one" aria-hidden="true">✿</div>
+  <div class="petal petal-two" aria-hidden="true">♡</div>
+
+  <main class="screen password-screen" id="passwordScreen">
+    <section class="glass-card">
+      <p class="eyebrow">A LITTLE WORLD, JUST FOR YOU</p>
+      <h1>Welcome, <span>Tanu</span></h1>
+      <p class="intro">Some memories are too special to be left open to the world.</p>
+
+      <div class="lock-art" aria-hidden="true">
+        <div class="lock-halo"></div>
+        <div class="lock-shackle"></div>
+        <div class="lock-body"><span>♡</span></div>
+        <span class="lock-spark spark-a">✦</span>
+        <span class="lock-spark spark-b">✧</span>
+      </div>
+
+      <h2>A Secret Garden</h2>
+      <p class="hint">Enter the little secret to unlock your memories</p>
+
+      <form id="passwordForm" class="password-form">
+        <label class="sr-only" for="secretPassword">Secret password</label>
+        <input id="secretPassword" type="password" placeholder="Enter your secret password" autocomplete="off" required>
+        <p class="error-message" id="errorMessage" role="alert" aria-live="polite"></p>
+        <button class="unlock-button" type="submit">Unlock My Little World <span>♡</span></button>
+      </form>
+      <p class="footer-note">Made with love, especially for you</p>
+    </section>
+  </main>
+
+  <main class="screen envelope-screen hidden" id="envelopeScreen">
+    <section class="envelope-content">
+      <p class="eyebrow">YOU FOUND YOUR WAY IN</p>
+      <h1>A little surprise <span>awaits...</span></h1>
+      <p class="intro">Every little memory has a place here.</p>
+      <button class="envelope-button" id="openSurprise" type="button" aria-label="Open your surprise">
+        <span class="envelope-shadow"></span>
+        <span class="envelope">
+          <span class="envelope-flap"></span>
+          <span class="envelope-heart">♡</span>
+        </span>
+      </button>
+      <p class="instruction">Tap the envelope to begin</p>
+      <p class="date">28 NOVEMBER · MADE WITH LOVE</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+
+
+
+<!-- OUR LITTLE MEMORIES -->
+<section id="scrapbook-section" class="scrapbook-section hidden">
+
+  <div class="scrapbook-heading">
+    <span class="small-heading">A collection of beautiful moments</span>
+    <h1>Our Little Memories <span>♡</span></h1>
+    <p>Some moments deserve to stay forever...</p>
+  </div>
+
+    <!-- SCRAPBOOK DECORATIVE STICKERS -->
+  <div class="scrapbook-stickers">
+    <span class="sticker sticker-flower">✿</span>
+    <span class="sticker sticker-heart">♡</span>
+    <span class="sticker sticker-sparkle">✧</span>
+  </div>
+
+  <!-- PHOTO MEMORIES -->
+<div class="memory-section">
+
+  <h2>Captured Moments ♡</h2>
+  <p class="memory-subtitle">Little pieces of forever</p>
+
+  <div class="memory-date">
+    <span class="stamp-top">A DAY TO REMEMBER</span>
+    <span class="stamp-date">28</span>
+    <span class="stamp-month">NOVEMBER · ♡</span>
+    <span class="stamp-bottom">MADE WITH LOVE</span>
+  </div>
+
+  <!-- CURVED RIBBON PHOTO GALLERY -->
+
+  <div class="ribbon-gallery">
+
+    <div class="ribbon-scroll">
+
+      <div class="ribbon-track">
+
+  <div class="ribbon-line"></div>
+
+  <!-- PHOTO 1 -->
+  <div class="memory-card ribbon-photo">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-1.jpg" alt="Memory 1">
+      <p>One beautiful day ♡</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 2 -->
+  <div class="memory-card ribbon-photo tilted">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-2.jpg" alt="Memory 2">
+      <p>A moment to remember</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 3 -->
+  <div class="memory-card ribbon-photo">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-3.jpg" alt="Memory 3">
+      <p>Forever in my memories</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 4 -->
+  <div class="memory-card ribbon-photo tilted">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-4.jpg" alt="Memory 4">
+      <p>Little moments ♡</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 5 -->
+  <div class="memory-card ribbon-photo">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-5.jpg" alt="Memory 5">
+      <p>Sweet memories</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 6 -->
+  <div class="memory-card ribbon-photo tilted">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-6.jpg" alt="Memory 6">
+      <p>Our little world</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 7 -->
+  <div class="memory-card ribbon-photo">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-7.jpg" alt="Memory 7">
+      <p>Captured forever</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 8 -->
+  <div class="memory-card ribbon-photo tilted">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-8.jpg" alt="Memory 8">
+      <p>Just us ♡</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 9 -->
+  <div class="memory-card ribbon-photo">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-9.jpeg" alt="Memory 9">
+      <p>A precious day</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 10 -->
+  <div class="memory-card ribbon-photo tilted">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-10.jpg" alt="Memory 10">
+      <p>Forever together</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 11 -->
+  <div class="memory-card ribbon-photo">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-11.jpg" alt="Memory 11">
+      <p>Another little memory</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 12 -->
+  <div class="memory-card ribbon-photo tilted">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-12.jpg" alt="Memory 12">
+      <p>Moments like these ♡</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 13 -->
+  <div class="memory-card ribbon-photo">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-13.jpg" alt="Memory 13">
+      <p>Made of memories</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 14 -->
+  <div class="memory-card ribbon-photo tilted">
+    <div class="photo-clip">♡</div>
+    <div class="polaroid" onclick="openMemory(this)">
+      <img src="assets/images/memory-14.jpg" alt="Memory 14">
+      <p>Always special ♡</p>
+    </div>
+  </div>
+
+  <!-- PHOTO 15 -->
+<div class="memory-card ribbon-photo tilted">
+  <div class="photo-clip">♡</div>
+  <div class="polaroid" onclick="openMemory(this)">
+    <img src="assets/images/memory-15.jpg" alt="Memory 15">
+    <p>One more beautiful memory ♡</p>
+  </div>
+</div>
+
+<!-- PHOTO 16 -->
+<div class="memory-card ribbon-photo">
+  <div class="photo-clip">♡</div>
+  <div class="polaroid" onclick="openMemory(this)">
+    <img src="assets/images/memory-16.jpg" alt="Memory 16">
+    <p>Our unforgettable moments</p>
+  </div>
+</div>
+
+<!-- PHOTO 17 -->
+<div class="memory-card ribbon-photo tilted">
+  <div class="photo-clip">♡</div>
+  <div class="polaroid" onclick="openMemory(this)">
+    <img src="assets/images/memory-17.jpg" alt="Memory 17">
+    <p>And many more to come ♡</p>
+  </div>
+</div>
+
+</div>
+      </div>
+
+    </div>
+
+    <p class="ribbon-scroll-hint">← Swipe to explore more memories →</p>
+
+  </div>
+
+</div>
+
+  <!-- TORN PAPER SEPARATOR -->
+<div class="torn-paper-divider" aria-hidden="true">
+  <span>──────</span>
+  <span class="divider-bow">♡</span>
+  <span>──────</span>
+</div>
+
+  <!-- VIDEO MEMORIES -->
+
+<div class="video-memory-section">
+
+  <h2>Little Moments in Motion ♡</h2>
+  <p class="memory-subtitle">
+    Some memories are better when they move...
+  </p>
+
+  <div class="video-grid">
+
+  <!-- VIDEO 1 -->
+  <div class="video-memory-card">
+    <div class="video-thumbnail">
+      <video src="assets/videos/video-1.mp4"
+        preload="metadata" autoplay muted playsinline>
+      </video>
+    </div>
+    <span class="video-date-stamp">28 NOVEMBER · ♡</span>
+    <p>A little moment ♡</p>
+  </div>
+
+  <!-- VIDEO 2 -->
+  <div class="video-memory-card">
+    <div class="video-thumbnail">
+      <video src="assets/videos/video-2.mp4"
+        preload="metadata" muted playsinline>
+      </video>
+    </div>
+    <span class="video-date-stamp">28 NOVEMBER · ♡</span>
+    <p>Memories in motion</p>
+  </div>
+
+  
+
+  <!-- VIDEO 5 -->
+  <div class="video-memory-card">
+    <div class="video-thumbnail">
+      <video src="assets/videos/video-5.mp4"
+        preload="metadata" muted playsinline>
+      </video>
+    </div>
+    <span class="video-date-stamp">28 NOVEMBER · ♡</span>
+    <p>Forever moments ♡</p>
+  </div>
+
+</div>
+
+  <!-- PERSONAL LETTERS SECTION -->
+
+<section class="letter-section">
+
+  <div class="letter-heading">
+    <span class="small-heading">A little something from my heart</span>
+    <h2>Words Just For You ♡</h2>
+    <p>Some feelings deserve their own little page...</p>
+  </div>
+
+<!-- TWO PERSONAL LETTERS -->
+
+<div class="letter-pair">
+
+  <!-- LETTER FROM ME -->
+
+  <div class="letter-paper letter-paper-one sealed">
+    <img
+  class="wax-seal"
+  src="assets/images/wax-seal.png"
+  alt="Pink wax seal"
+>
+
+    <div class="letter-label">FROM · ONKAR</div>
+
+    <div class="letter-decoration">♡</div>
+
+    <p class="letter-greeting">Dear Tanu,</p>
+
+    <p class="letter-text">
+Honestly, kuthun start karu hech kalat nahiye. Karan aplya friendship baddal bolayla gel tar khup kahi aahe, ani te sagla eka letter made explain karna thoda difficult aahe.
+</p>
+
+<p class="letter-text">
+Apan approx 1st standard pasun ekach school made hoto. Mi ani Neha tar already friends hoto, karan amhi rahayla pan thode javal hoto. Tu pan amchya class madhe hotis, aplyala ekmek mahit hota ki apan classmates aahot, 4th standard chi school trip pan apan sobat keli hoti. Neha ani tuzhi friendship pan changli hoti. But honestly, tevha mala kadhi vatla navhta ki pudhe jaun aplya tighanchi friendship itki special honar aahe.
+</p>
+
+<p class="letter-text">
+I think aplya kharya bond chi suruvat 8th standard pasun zali. Mi eka private coaching la join kela hota ani tyach around tu ani Neha pan tithe join zala hota. Already school same, class same ani ata tuition pan same! Mag haluhalu aplya gappa, majak-masti, group activities ani baryach goshti suru zalya. Friendship kadhi evdhi close zali hech kalala nahi.
+</p>
+
+<p class="letter-text">
+Neha la mi pahilyapasun olakhat hoto, but tuzhi olakh thodi late zali asun suddha aplya doghanch bond evdha great hoil asa kadhi imagine kela navhta.
+</p>
+
+<p class="letter-text">
+Tanu, tu mazya life madhli ek ashi friend aahes jichyasobat good vibe jitki match hote, titkach apan ekmekanna roast pan karat asto. 😂 Aplya tighanchya group madhe kahi na kahi masti, timepass ani nakhrya nehmi chalu astat. Kahi goshti tar fakt aplyalach samju shaktat.
+</p>
+
+<p class="letter-text">
+But jokes apart, ek goshta mala honestly sangaychi aahe.
+
+Mazya ups and downs madhe constant rahileli ek vyakti mhanje tu aahes. Mazya agdi chotya-chotya goshtinpasun te mothya kaandanparyant sagla mahit asleli vyakti tu aahes. Kahi goshti sangayla vegla vichar karava lagat nahi, karan mala mahit aahe ki tu already khup kahi samjun ghetes.
+</p>
+
+<p class="letter-text">
+10th complete zalyanantar apan tighehi vegvegale zalo. School madhla rojcha contact kami zala, vegveglya thikani rahayla laglo. In a way, aplyala long-distance friendship experience karavi lagli. Pan tyamule aplya friendship madhe kahi kami zala nahi. 3-4 divsani honarya calls madhe apan ekmekanna saglya goshti sangaycho. Kiti divas bhetlo nahi tari call var bolayla laglyavar asa vataycha ki kahi change ch zala nahi.
+</p>
+
+<p class="letter-text">
+Ani aaj 3 years nantar suddha apan lamb aahot, vegveglya gavamadhe aahot, pan aplyatla bond ajunhi tevdhach strong aahe. I think that's one of the best things about our friendship.
+</p>
+
+<p class="letter-text">
+Tula kadachit mahit asel, pan tari punha sangavasa vatata ki tu mazya life madhli khup important person aahes. Thank you for being there, for knowing so many little things about me, for all the laughs, all the roasting, all the memories and for being the same Tanu throughout all these years.
+</p>
+
+<p class="letter-text">
+Aaj tuzha birthday aahe, so I just wish ki tujhya life madhe khup happiness, success ani beautiful moments yet rahot. Tula je kahi achieve karaycha aahe te sagla achieve kar. Ani ho, aplya friendship madhe asach majak-masti, roasting ani nakhre ayushyabhar chalu rahudet. 😂
+</p>
+
+<p class="letter-text">
+There is still so much more I want to say, but kahi feelings words madhe explain karna kharach difficult asta.
+
+Once again, Happiest Birthday Tanu!
+
+Stay the same, keep smiling and never stop being the person you are.
+</p>
+
+<p class="letter-signature">
+With lots of wishes,
+<br>
+<strong>Your Ovii ♡ 😁</strong>
+</p>
+
+  </div>
+
+
+  <!-- LETTER FROM MY FRIEND -->
+
+  <div class="letter-paper letter-paper-two sealed">
+<img
+  class="wax-seal"
+  src="assets/images/wax-seal.png"
+  alt="Pink wax seal"
+>
+    <div class="letter-label">FROM · NEHA</div>
+
+    <div class="letter-decoration">✿</div>
+
+    <p class="letter-greeting">Happy Birthday Tanu</p>
+
+    <p class="letter-text">
+      It's been 13 years of our friendship, and we have
+      come so far together - from hating each other
+      to loving each other the most.
+    </p>
+
+    <p class="letter-text">
+
+      We know everything about each other. I never
+      thought our friendship would last this long.
+      There is a quote that says, "I will write everyone's
+      name with a pencil, but when I reach you, I will
+      use my pen." When I read it, I suddenly thought
+      of you.
+    </p>
+
+    <p class="letter-text">
+
+      How can someone become our habit? Now you
+      are my habit. In every situation, I need you. We
+      don't talk on a daily basis, but I am always with
+      you. My heart always craves your love.
+    </p>
+
+    <p class="letter-text">
+
+      When you are happy, I don't know why, but I love
+      that moment. Your presence makes a huge
+      difference in my life. Sometimes I hate you, but
+      I love you the most. No one can love you like me
+      , not even your someone special. So please
+      give me all your attention
+    </p>
+
+    <p class="letter-text">
+
+      There are already a lot of memories of us, and I
+      have mentioned them multiple times , so this
+      time I won't recall our memories. I just want to
+      tell you - you are a part of me, and somehow, I
+      can't afford to lose you.
+    </p>
+
+    <p class="letter-text">
+
+      Happy Birthday, my forever person
+    </p>
+
+    <p class="letter-signature">
+      With warm wishes,
+      <br>
+      Your Guddi ♡
+    </p>
+
+  </div>
+
+</div>
+  <!-- HIDDEN MESSAGES -->
+
+  <div class="hidden-notes">
+
+    <h3>Little Notes For You ♡</h3>
+
+    <p>There are a few little messages waiting for you...</p>
+
+    <div class="note-grid">
+
+  <button class="note-envelope" type="button" data-note="0">
+    <span>✉</span>
+    <small>Open when you need a smile</small>
+  </button>
+
+  <button class="note-envelope" type="button" data-note="1">
+    <span>✉</span>
+    <small>A little reminder</small>
+  </button>
+
+  <button class="note-envelope" type="button" data-note="2">
+    <span>✉</span>
+    <small>One more thing...</small>
+  </button>
+
+</div>
+
+  </div>
+
+  <!-- HIDDEN NOTE POPUP -->
+
+<div class="note-popup-overlay" id="notePopup">
+
+  <div class="note-popup">
+
+    <button class="note-close" id="closeNote" type="button">×</button>
+
+    <div class="popup-flower">✿</div>
+
+    <p class="popup-label">A LITTLE NOTE FOR YOU</p>
+
+    <h2 id="popupTitle">Dear Tanu ♡</h2>
+
+    <p id="popupMessage">
+      Your temporary message will appear here.
+    </p>
+
+    <div class="popup-heart">♡</div>
+
+  </div>
+
+</div>
+
+</section>
+
+  <!-- BIRTHDAY CAKE FINALE -->
+
+<section class="birthday-finale" id="birthdayFinale">
+
+  <div class="finale-heading">
+    <span class="small-heading">A little celebration just for you</span>
+
+    <h2>The Birthday Finale <span>♡</span></h2>
+
+    <p>Because someone as special as you deserves a little magic...</p>
+  </div>
+
+  <!-- BIRTHDAY CAKE -->
+
+  <div class="birthday-cake-area">
+
+    <div class="cake-sparkle sparkle-one">✦</div>
+    <div class="cake-sparkle sparkle-two">✧</div>
+    <div class="cake-sparkle sparkle-three">✦</div>
+
+    <div class="cake">
+
+      <div class="cake-candle">
+        <div class="candle-flame" id="candleFlame"></div>
+        <div class="candle-stick"></div>
+      </div>
+
+      <div class="cake-top"></div>
+      <div class="cake-tier cake-tier-top"></div>
+      <div class="cake-tier cake-tier-middle"></div>
+      <div class="cake-tier cake-tier-bottom"></div>
+
+    </div>
+
+  </div>
+
+  <h3 class="make-a-wish">Make a Wish, Tanu! ♡</h3>
+
+  <p class="wish-instruction">
+    A little wish, a little magic, and a whole lot of happiness...
+  </p>
+
+  <button class="wish-button" id="wishButton" type="button">
+    Make a Wish ✨
+  </button>
+
+  <div class="birthday-final-message" id="birthdayFinalMessage">
+    <h2>Happy Birthday, Tanu! ♡</h2>
+    <p>Your next chapter deserves to be as beautiful as you are.</p>
+    
+  <p>
+    Aajcha divas tujhya sathi khup special aso.
+    Tujhya life madhye happiness, success ani
+    beautiful memories bharbharun yet rahot.
+  </p>
+
+  <p>
+    Kiti hi years gele, kiti hi distance aala,
+    tari aapli masti ani friendship
+    ashich kayam rahu de! 🌸
+  </p>
+
+  <p>
+    Thank you for being such an important part
+    of our lives. Keep smiling, keep shining
+    and never change! 🌷
+  </p>
+
+  <div class="final-message-divider">♡ ───── ✿ ───── ♡</div>
+
+  <p class="final-signature">
+    With Lots of Love & Wishes ♡
+    <br><br>
+    <strong>Your Onkar & Neha</strong>
+  </p>
+
+</div>
+
+</section>
+
+  <p class="scrapbook-footer">
+    And this is just the beginning... ♡
+  </p>
+
+</section>
+
+<!-- PHOTO POPUP -->
+<div id="memory-popup" class="memory-popup" onclick="closeMemory()">
+  <div class="popup-content" onclick="event.stopPropagation()">
+    <button class="popup-close" onclick="closeMemory()">×</button>
+    <img id="popup-image" src="" alt="Memory">
+    <p id="popup-caption"></p>
+  </div>
+</div>
+
+<!-- VIDEO POPUP -->
+<div id="video-popup" class="memory-popup" onclick="closeVideo()">
+  <div class="popup-content video-popup-content"
+       onclick="event.stopPropagation()">
+    <button class="popup-close" onclick="closeVideo()">×</button>
+    <video id="popup-video" controls playsinline></video>
+    <p id="popup-video-caption"></p>
+  </div>
+</div>
+
+
+<!-- FLOATING GLASS MUSIC PLAYER -->
+
+<div class="glass-music-player" id="glassMusicPlayer">
+
+  <div class="music-player-info">
+    <div class="music-disc">
+      <span>♫</span>
+    </div>
+
+    <div class="music-track-details">
+      <h3 id="musicTitle">A Little Melody ♡</h3>
+      <p id="musicArtist">A special tune for Tanu</p>
+    </div>
+  </div>
+
+  <div class="music-progress-area">
+    <span id="musicCurrentTime">0:00</span>
+
+    <div class="music-progress-track">
+      <div class="music-progress-fill" id="musicProgress"></div>
+    </div>
+
+    <span id="musicDuration">0:00</span>
+  </div>
+
+  <div class="music-controls">
+    <button type="button" id="musicPrevious" aria-label="Previous track" disabled>◀◀</button>
+
+<button type="button" id="musicPlayPause" aria-label="Play music">▶</button>
+
+<button type="button" id="musicNext" aria-label="Next track" disabled>▶▶</button>
+
+<span class="music-heart">♡</span>
+  </div>
+
+<audio
+  id="backgroundMusic"
+  src="assets/music/main-music.mp3"
+  preload="metadata">
+</audio>
+</div>
+
+<script src="js/script.js"></script>
 </body>
 </html>
